@@ -1,10 +1,31 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import { dummyPostsData, dummyUserData } from '../assets/assets';
+import Loading from '../components/Loading';
 
 const Profile = () => {
-  return (
+  const {profileId} = useParams();
+  const [user, setUser] = useState(null);
+  const [posts, setPosts] = useState([]);
+  const [activeTab, setActiveTab] = useState('posts');
+  const [showEdit, setShowEdit] = useState(false);
+
+
+  const fetchUser = async () => {
+    setUser(dummyUserData);
+    setPosts(dummyPostsData);
+  }
+
+  useEffect(() => {
+     fetchUser();
+  }, []);
+
+  return user ? (
     <div>
       
     </div>
+  ) : (
+    <Loading />
   )
 }
 
