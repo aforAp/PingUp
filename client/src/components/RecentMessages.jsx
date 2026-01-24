@@ -11,7 +11,7 @@ const RecentMessage = () => {
     }
 
     useEffect(() => {
-      fetchRecentMessages()
+      fetchRecentMessages();
     }, []);
   return (
     <div className={RecentMessages}>
