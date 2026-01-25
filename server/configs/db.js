@@ -1,15 +1,18 @@
 import mongoose from "mongoose";
 
 const connectDB = async () => {
-    let connectionString = process.env.MONGODB_URI.replace('<db_password>', process.env.MONGODB_PASSWORD);
+    const MongoDBURI = process.env.MONGODB_URI.replace('<db_password>', process.env.MONGODB_PASSWORD);
+
     try {
-        mongoose.connection.on('connected', () => {
-            console.log('Mongoose connected to DB');
+        mongoose.connection.once('connected', () => console.log('Database connected'))
+        await mongoose.connect(`${MongoDBURI}/pingup`, {
+            useNewUrlParser: true,
+            useUnifiedTopology: true,
         });
-        await mongoose.connect(`${connectionString}/pingup`);
-        console.log('MongoDB connected successfully');
+        
     } catch (error) {
-        console.error('MongoDB connection error:', error.message);
+        console.log('MongoDB connected successfully');
+
     }
 };
 

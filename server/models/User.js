@@ -4,10 +4,6 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    name: {
-        type: String,
-        required: true
-    },
     email: {
         type: String,
         required: true,
@@ -23,7 +19,11 @@ const userSchema = new mongoose.Schema({
     },
     bio: {
         type: String,
-        default: "Hey there! I am using Pingup. "
+        default: "Hey there! I am using Pingup."
+    },
+    profile_photo: {
+        type: String,
+        default: ""
     },
     cover_photo: {
         type: String,
@@ -41,9 +41,10 @@ const userSchema = new mongoose.Schema({
     ],
     connections: [
         {type: String, ref: 'User'},
-        {timeStamps: true, minimize: false}
-    ]
-})
+    ],
+   
+},  {timeStamps: true, minimize: false});
 
 const User = mongoose.model('User', userSchema);
+
 export default User;
