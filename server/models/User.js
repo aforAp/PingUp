@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema({
     },
     full_name : {
         type: String,
-        required: trusted,
+        required: true,
 
     },
     username: {
